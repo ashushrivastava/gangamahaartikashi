@@ -49,7 +49,7 @@ export const SERVICE_CATEGORIES = [
     hindi: "कर्मकांड",
     title: "Karmakand",
     description:
-      "Ganga Aarti bookings, Rudrabhishek, Maha Mrityunjaya Jaap, Navratri, Satyanarayan Katha, Griha Pravesh and wedding rituals — performed with traditional Vedic vidhi.",
+      "Ganga Aarti bookings, Kashi Darshan, Rudrabhishek, Navratri, Ganesh Chaturthi, Chhath, Satyanarayan Puja and other religious events — performed with traditional Vedic vidhi.",
     icon: "/decorations/icons/diya.png",
     /** Add a photo path here (e.g. "/images/karmakand.webp") to replace the IMAGE COMING SOON placeholder. */
     image: "",
@@ -69,18 +69,16 @@ export const SERVICE_CATEGORIES = [
 
 /** Karmakand services. Add a photo path in `image` to replace the IMAGE COMING SOON placeholder. */
 export const KARMAKAND_SERVICES = [
-  { name: "Ganga Aarti Booking", text: "The sacred evening offering of light to Maa Ganga, arranged for your family or occasion.", image: "/media/hero-poster.webp", featured: true },
-  { name: "Private Ganga Aarti", text: "An exclusive Ganga Aarti for your family and guests, planned to your date and wishes.", image: "/media/hero-poster.webp", featured: true },
-  { name: "Wedding Ganga Aarti", text: "A graceful Ganga Aarti to bless your wedding celebrations with devotion.", image: "/media/hero-poster.webp", featured: true },
-  { name: "Rudrabhishek Puja", text: "Abhishek of Lord Shiva with Vedic mantras for peace, health and prosperity.", image: "" },
-  { name: "Maha Mrityunjaya Jaap", text: "Mantra-jaap for protection, healing and well-being, performed with complete vidhi.", image: "" },
-  { name: "Navratri Puja & Events", text: "Kalash Sthapana, Durga Saptashati path, havan and Kanya Pujan across the nine nights.", image: "" },
-  { name: "Ganesh Chaturthi Puja", text: "Pran Pratishtha, Shodashopachar Puja, Aarti and a respectful Visarjan.", image: "" },
-  { name: "Chhath Puja Arrangements", text: "Guidance and arrangements for Sandhya and Usha Arghya to Surya Dev.", image: "" },
-  { name: "Satyanarayan Katha", text: "The traditional Katha and puja for gratitude, harmony and household blessings.", image: "" },
-  { name: "Griha Pravesh Puja", text: "Sacred rituals to welcome peace and prosperity into a new home.", image: "" },
-  { name: "Wedding Rituals & Vedic Ceremonies", text: "Vedic vivah vidhi and ceremonies, guided step by step for both families.", image: "" },
-  { name: "Other Religious Ceremonies & Festival Events", text: "Havan, Yagya, festival pujas and special sankalp ceremonies on request.", image: "" },
+  { name: "Ganga Aarti Booking", text: "The sacred evening offering of light to Maa Ganga, arranged for your family or occasion.", image: "/images/services/ganga-aarti.webp", featured: true },
+  { name: "Private Ganga Aarti", text: "An exclusive Ganga Aarti for your family and guests, planned to your date and wishes.", image: "/images/services/private-ganga-aarti.webp", featured: true },
+  { name: "Wedding Ganga Aarti", text: "A graceful Ganga Aarti to bless your wedding celebrations with devotion.", image: "/images/services/wedding-ganga-aarti.webp", featured: true },
+  { name: "Kashi Darshan", text: "Guided darshan and temple visits in sacred Kashi, arranged with devotion and ease.", image: "/images/services/kashi-darshan.webp" },
+  { name: "Rudrabhishek Puja", text: "Abhishek of Lord Shiva with Vedic mantras for peace, health and prosperity.", image: "/images/services/rudrabhishek.webp" },
+  { name: "Navratri Puja & Events", text: "Kalash Sthapana, Durga Saptashati path, havan and Kanya Pujan across the nine nights.", image: "/images/services/navratri.webp" },
+  { name: "Ganesh Chaturthi Puja", text: "Pran Pratishtha, Shodashopachar Puja, Aarti and a respectful Visarjan.", image: "/images/services/ganesh-chaturthi.webp" },
+  { name: "Chhath Puja Arrangements", text: "Guidance and arrangements for Sandhya and Usha Arghya to Surya Dev.", image: "/images/services/chhath-puja.webp" },
+  { name: "Satyanarayan Puja", text: "The traditional Katha and puja for gratitude, harmony and household blessings.", image: "/images/services/satyanarayan-puja.webp" },
+  { name: "Other Religious Events", text: "Havan, Yagya, festival pujas and special sankalp ceremonies on request.", image: "/images/services/other-religious-events.webp" },
 ] as const;
 
 export const ASTROLOGY_SERVICES = [
@@ -103,6 +101,7 @@ export const VIDEOS = [
   { id: "1LuxrI_Y_kid1PdYMCt_DV-VUKAifOyKT", title: "Ceremony Glimpses" },
   { id: "1YELU19rCsFEX2QmjKEQmeHk028IBP3Wc", title: "Spiritual Ceremony" },
   { id: "1-RMxpLfEU00svUg2mI6u5ETu729IP9op", title: "The Aarti Experience" },
+  { id: "116WfYFSxObWBeMgnKEfk9Ozqq51nIIzh", title: "Ganga Aarti Glimpses" },
 ] as const;
 
 export const driveEmbedUrl = (id: string) => `https://drive.google.com/file/d/${id}/preview`;

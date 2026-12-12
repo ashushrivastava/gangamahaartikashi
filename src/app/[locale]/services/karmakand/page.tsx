@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
     t,
     "/services/karmakand",
     "Karmakand — Ganga Aarti, Puja & Vedic Ceremonies",
-    "Ganga Aarti booking, Rudrabhishek, Maha Mrityunjaya Jaap, Navratri, Ganesh Chaturthi, Chhath, Satyanarayan Katha, Griha Pravesh and wedding rituals with Acharya Prashant Jha.",
+    "Ganga Aarti booking, Kashi Darshan, Rudrabhishek, Navratri, Ganesh Chaturthi, Chhath and Satyanarayan Puja with Acharya Prashant Jha.",
   );
 }
 
