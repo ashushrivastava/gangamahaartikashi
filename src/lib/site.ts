@@ -52,7 +52,7 @@ export const SERVICE_CATEGORIES = [
       "Ganga Aarti bookings, Kashi Darshan, Rudrabhishek, Navratri, Ganesh Chaturthi, Chhath, Satyanarayan Puja and other religious events — performed with traditional Vedic vidhi.",
     icon: "/decorations/icons/diya.png",
     /** Add a photo path here (e.g. "/images/karmakand.webp") to replace the IMAGE COMING SOON placeholder. */
-    image: "",
+    image: "/images/services/ganga-aarti.webp",
   },
   {
     slug: "astrology",

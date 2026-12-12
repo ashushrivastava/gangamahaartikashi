@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { localizePath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { rich } from "@/i18n/format";
-import { ImageSoon } from "./ImageSoon";
 
 type Props = { locale: Locale; t: Dictionary; showCta?: boolean };
 
@@ -32,8 +31,7 @@ export function AboutSection({ locale, t, showCta = true }: Props) {
         <div className="reveal relative mx-auto w-full max-w-2xl">
           <div className="relative aspect-[2/1]">
             <div className="absolute inset-0" style={{ clipPath: "ellipse(43% 37% at 50.5% 49%)" }}>
-              {/* Replace with the client's photograph: <Image src="/images/about.webp" alt={t.about.imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" /> */}
-              <ImageSoon className="h-full w-full" />
+              <Image src="/images/about.webp" alt="Group of priests in traditional attire outside a temple" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[60%_72%]" />
             </div>
             <Image
               src="/decorations/about-brush-frame.webp"
