@@ -1,0 +1,117 @@
+/**
+ * Central configuration — update contact details, links and videos here only.
+ */
+export const SITE = {
+  name: "Acharya Prashant Jha",
+  nameHindi: "आचार्य प्रशांत झा",
+  guide: "Acharya Prashant Jha",
+  // Set NEXT_PUBLIC_SITE_URL to the production domain for canonical URLs, sitemap and Open Graph.
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  locality: "Varanasi",
+  region: "Uttar Pradesh",
+
+  // Direct phone calls ("Call Now" buttons) — never used for WhatsApp.
+  phoneDisplay: "+91 85442 12571",
+  phoneHref: "tel:+918544212571",
+  phoneE164: "+918544212571",
+
+  // WhatsApp enquiries and chat — never used for calls.
+  whatsappDisplay: "77068 22571",
+  whatsapp: "https://wa.me/917706822571",
+
+  instagram: "https://www.instagram.com/ganga.mahaarti.archak/",
+  instagramHandle: "@ganga.mahaarti.archak",
+  maps: "https://maps.app.goo.gl/XD2bB1dtyJhV1fQ79",
+  logo: "/media/preloader-diya.webp",
+} as const;
+
+export const CREDITS = {
+  ashuLinkedIn: "https://www.linkedin.com/in/ashukumar159?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+  piyushLinkedIn: "https://www.linkedin.com/in/piyush-prakhar169?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+  piyushPhoneHref: "tel:+918252962568",
+} as const;
+
+export const NAV_LINKS = [
+  { href: "/", key: "home" },
+  { href: "/about", key: "about" },
+  { href: "/services", key: "services" },
+  { href: "/gallery", key: "gallery" },
+  { href: "/videos", key: "videos" },
+  { href: "/contact", key: "contact" },
+] as const;
+
+/** Items under the Services dropdown. */
+export const SERVICE_CATEGORIES = [
+  {
+    slug: "karmakand",
+    href: "/services/karmakand",
+    key: "karmakand",
+    hindi: "कर्मकांड",
+    title: "Karmakand",
+    description:
+      "Ganga Aarti bookings, Rudrabhishek, Maha Mrityunjaya Jaap, Navratri, Satyanarayan Katha, Griha Pravesh and wedding rituals — performed with traditional Vedic vidhi.",
+    icon: "/decorations/icons/diya.png",
+    /** Add a photo path here (e.g. "/images/karmakand.webp") to replace the IMAGE COMING SOON placeholder. */
+    image: "",
+  },
+  {
+    slug: "astrology",
+    href: "/services/astrology",
+    key: "astrology",
+    hindi: "ज्योतिष",
+    title: "Astrology",
+    description:
+      "Kundli analysis, Kundli matching, dosha analysis, career guidance and muhurat consultation — thoughtful Vedic Astrology guidance.",
+    icon: "/decorations/icons/om.png",
+    image: "",
+  },
+] as const;
+
+/** Karmakand services. Add a photo path in `image` to replace the IMAGE COMING SOON placeholder. */
+export const KARMAKAND_SERVICES = [
+  { name: "Ganga Aarti Booking", text: "The sacred evening offering of light to Maa Ganga, arranged for your family or occasion.", image: "/media/hero-poster.webp", featured: true },
+  { name: "Private Ganga Aarti", text: "An exclusive Ganga Aarti for your family and guests, planned to your date and wishes.", image: "/media/hero-poster.webp", featured: true },
+  { name: "Wedding Ganga Aarti", text: "A graceful Ganga Aarti to bless your wedding celebrations with devotion.", image: "/media/hero-poster.webp", featured: true },
+  { name: "Rudrabhishek Puja", text: "Abhishek of Lord Shiva with Vedic mantras for peace, health and prosperity.", image: "" },
+  { name: "Maha Mrityunjaya Jaap", text: "Mantra-jaap for protection, healing and well-being, performed with complete vidhi.", image: "" },
+  { name: "Navratri Puja & Events", text: "Kalash Sthapana, Durga Saptashati path, havan and Kanya Pujan across the nine nights.", image: "" },
+  { name: "Ganesh Chaturthi Puja", text: "Pran Pratishtha, Shodashopachar Puja, Aarti and a respectful Visarjan.", image: "" },
+  { name: "Chhath Puja Arrangements", text: "Guidance and arrangements for Sandhya and Usha Arghya to Surya Dev.", image: "" },
+  { name: "Satyanarayan Katha", text: "The traditional Katha and puja for gratitude, harmony and household blessings.", image: "" },
+  { name: "Griha Pravesh Puja", text: "Sacred rituals to welcome peace and prosperity into a new home.", image: "" },
+  { name: "Wedding Rituals & Vedic Ceremonies", text: "Vedic vivah vidhi and ceremonies, guided step by step for both families.", image: "" },
+  { name: "Other Religious Ceremonies & Festival Events", text: "Havan, Yagya, festival pujas and special sankalp ceremonies on request.", image: "" },
+] as const;
+
+export const ASTROLOGY_SERVICES = [
+  { name: "Kundli Analysis", text: "A careful reading of your birth chart — planets, houses and the strengths within it." },
+  { name: "Janam Kundli Preparation", text: "Your birth chart prepared accurately from the exact date, time and place of birth." },
+  { name: "Horoscope Reading", text: "Insight into the phases of life ahead, guided by your planetary periods." },
+  { name: "Marriage Compatibility / Kundli Matching", text: "Guna Milan and a thoughtful assessment of harmony between two charts." },
+  { name: "Career & Business Guidance", text: "Direction on career choices, timing and business decisions from your chart." },
+  { name: "Kundli Dosha Analysis", text: "Understanding the doshas in a chart and the traditional ways to approach them." },
+  { name: "Vedic Astrology Consultation", text: "A one-to-one consultation on the questions that matter most to you." },
+  { name: "Muhurat Consultation", text: "Auspicious timings for weddings, griha pravesh, new ventures and ceremonies." },
+] as const;
+
+/** All 7 Google Drive videos. Titles are generic — rename here when real titles are available. */
+export const VIDEOS = [
+  { id: "1wbdinxE1DRE6HGED_a8O1JWhc_popelI", title: "Ganga Aarti Ceremony" },
+  { id: "13xhufsXG4TP6Y67o1NcCuF-PUYsdWE7E", title: "Sacred Aarti Moments" },
+  { id: "13Q3rLZ2xIVjZgAiYLz4yQcwL-2a7wukt", title: "Aarti Highlights" },
+  { id: "1q2VyISHWdcmS4JpfPSq1ZtmWuUpKp5GO", title: "Devotional Rituals" },
+  { id: "1LuxrI_Y_kid1PdYMCt_DV-VUKAifOyKT", title: "Ceremony Glimpses" },
+  { id: "1YELU19rCsFEX2QmjKEQmeHk028IBP3Wc", title: "Spiritual Ceremony" },
+  { id: "1-RMxpLfEU00svUg2mI6u5ETu729IP9op", title: "The Aarti Experience" },
+] as const;
+
+export const driveEmbedUrl = (id: string) => `https://drive.google.com/file/d/${id}/preview`;
+export const driveViewUrl = (id: string) => `https://drive.google.com/file/d/${id}/view`;
+export const driveThumbUrl = (id: string) => `https://drive.google.com/thumbnail?id=${id}&sz=w640`;
+
+/** Options for the general contact form. */
+export const ENQUIRY_SERVICES = [...KARMAKAND_SERVICES.map((s) => s.name), "Astrology Consultation"] as const;
+
+export function isEnquiryService(value: unknown): value is (typeof ENQUIRY_SERVICES)[number] {
+  return ENQUIRY_SERVICES.some((s) => s === value);
+}

@@ -1,0 +1,27 @@
+# Dependencies (restore with `npm install`)
+node_modules/
+
+# Next.js build output (restore with `npm run build` / `npm run dev`)
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files (keep secrets out of git; .env.example is committed)
+.env
+.env*.local
+
+# Logs and OS/editor files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Mirrored from the root asset folders by scripts/sync-assets.mjs
+public/decorations/
+public/images/
+public/final_logo.webp
