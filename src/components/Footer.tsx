@@ -12,7 +12,7 @@ const creditLink = "text-gold underline decoration-gold/40 underline-offset-4 tr
 
 export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
-    <footer className="relative overflow-hidden border-t border-gold/25 bg-ink">
+    <footer className="relative overflow-hidden border-t border-gold/25 bg-navy">
       <Image
         src="/decorations/footer-ornament.webp"
         alt=""
@@ -33,15 +33,18 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pt-16 pb-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_1fr_1.2fr_1.3fr] lg:px-8">
         <div>
           <Link href={localizePath(locale, "/")} className="flex items-center gap-3" aria-label={t.common.homeLinkLabel}>
-            <Image src={SITE.logo} alt="" width={72} height={72} className="h-16 w-16 rounded-full" />
-            <span className="font-serif text-2xl leading-tight font-semibold text-champagne" lang="en">
-              {SITE.name}
+            <Image src={SITE.logoLarge} alt="" width={96} height={96} sizes="80px" className="h-20 w-20 shrink-0" />
+            <span className="font-serif leading-tight font-semibold text-champagne" lang="en">
+              <span className="block text-xl sm:text-2xl">{SITE.name}</span>
               <span lang="hi" className="brand-mark block font-serif text-sm font-medium text-gold">
                 {SITE.nameHindi}
               </span>
             </span>
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-sand">{t.footer.tagline}</p>
+          <p className="mt-4 font-serif text-sm text-gold" lang="en">
+            {SITE.guide}
+          </p>
+          <p className="mt-2 max-w-xs text-sm leading-relaxed text-sand">{t.footer.tagline}</p>
           <div className="mt-5 flex gap-3">
             <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label={t.common.instagram} title={t.common.instagram} className={social}>
               <InstagramIcon className="h-5 w-5" />

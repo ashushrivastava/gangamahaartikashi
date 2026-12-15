@@ -46,15 +46,15 @@ export function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        solid ? "border-b border-gold/20 bg-ink/95" : "bg-gradient-to-b from-ink/80 to-transparent"
+        solid ? "border-b border-gold/25 bg-navy/95 backdrop-blur-sm" : "bg-gradient-to-b from-navy/85 to-transparent"
       }`}
     >
       <nav aria-label={t.nav.mainLabel} className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-20 lg:px-8">
         <Link href={localizePath(locale, "/")} className="flex shrink-0 items-center gap-3" aria-label={t.common.homeLinkLabel}>
-          <Image src={SITE.logo} alt="" width={56} height={56} priority className="h-11 w-11 rounded-full lg:h-14 lg:w-14" />
-          <span className="font-serif text-lg leading-tight font-semibold text-champagne sm:text-xl" lang="en">
-            {SITE.name}
-            <span lang="hi" className="brand-mark block font-serif text-xs font-medium text-gold">
+          <Image src={SITE.logo} alt="" width={64} height={64} priority sizes="(min-width: 1024px) 56px, 44px" className="h-11 w-11 lg:h-14 lg:w-14" />
+          <span className="font-serif leading-tight font-semibold text-champagne" lang="en">
+            <span className="block text-[0.95rem] tracking-wide sm:text-lg lg:text-xl">{SITE.name}</span>
+            <span lang="hi" className="brand-mark block font-serif text-[0.65rem] font-medium text-gold sm:text-xs">
               {SITE.nameHindi}
             </span>
           </span>
@@ -78,7 +78,7 @@ export function Navbar() {
               </Link>
               {link.isServices && (
                 <div className="invisible absolute top-full left-1/2 w-60 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                  <ul className="card-frame bg-ink p-2">
+                  <ul className="card-frame bg-navy p-2">
                     {subLinks.map((s) => (
                       <li key={s.href}>
                         <Link href={s.href} className="flex items-center justify-between gap-3 rounded-md px-4 py-3 text-sm text-ivory/90 transition-colors hover:bg-gold/10 hover:text-champagne">
@@ -118,7 +118,7 @@ export function Navbar() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gold/20 bg-ink px-6 pt-4 pb-10 lg:hidden"
+        className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gold/20 bg-navy px-6 pt-4 pb-10 lg:hidden"
       >
         <LanguageSwitcher id="lang-mobile" className="mb-2" />
         <ul className="divide-y divide-gold/15">

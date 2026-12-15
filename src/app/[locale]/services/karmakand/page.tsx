@@ -45,7 +45,7 @@ export default async function KarmakandPage({ params }: LocaleParams) {
         intro="Sacred pujas, Ganga Aarti and Vedic ceremonies, performed with traditional vidhi and personal guidance."
       />
 
-      <section aria-labelledby="aarti-title" className="texture-bg py-16 sm:py-20">
+      <section aria-labelledby="aarti-title" className="section-light py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             id="aarti-title"

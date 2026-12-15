@@ -1,15 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b0806;
-  --color-night: #120e0a;
-  --color-umber: #1b140e;
-  --color-umber-2: #241a11;
-  --color-gold: #c9a24c;
-  --color-gold-deep: #9c7a32;
-  --color-champagne: #ecd394;
-  --color-ivory: #f4ead6;
-  --color-sand: #bfae8c;
+  /* Royal Kashi Navy — the approved brand palette. */
+  --color-navy: #10243C;
+  --color-ivory: #F5F0E6;
+  --color-gold: #B89552;
+  --color-saffron: #D97732;
+  --color-charcoal: #292820;
+
+  /* Navy family: `ink` is the primary dark surface, the others are raised surfaces on top of it. */
+  --color-ink: #10243C;
+  --color-night: #0C1B2E;
+  --color-umber: #16304F;
+  --color-umber-2: #1D3C61;
+  --color-gold-deep: #8E7038;
+  --color-champagne: #D9BE86;
+  --color-sand: #B9AE98;
 
   --font-serif: var(--font-cormorant), var(--font-serif-deva), var(--font-serif-tamil), var(--font-serif-beng), "Times New Roman", serif;
   --font-sans: var(--font-inter), var(--font-sans-deva), var(--font-sans-tamil), var(--font-sans-beng), system-ui, sans-serif;
@@ -88,9 +94,36 @@
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6), 0 18px 40px -24px rgb(0 0 0 / 0.9);
   }
 
+  /* Heritage Ivory section — the light counterweight to the navy sections. */
+  .section-light {
+    @apply bg-ivory text-charcoal;
+  }
+  .section-light .gold-text {
+    background: linear-gradient(180deg, #a07c33 0%, #8E7038 100%);
+  }
+  .section-light .eyebrow {
+    @apply text-gold-deep;
+  }
+  .section-light .card-frame {
+    @apply border-gold/30 bg-white/60;
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.8), 0 16px 34px -26px rgb(16 36 60 / 0.5);
+  }
+  .section-light .btn-ghost {
+    @apply border-gold-deep/50 text-charcoal hover:border-gold-deep hover:bg-gold/10;
+  }
+
+  /* Very light lotus watermark for ivory sections. */
+  .lotus-watermark {
+    background-image: url("/decorations/lotus-divider-gold.webp");
+    background-repeat: no-repeat;
+    background-position: center 2.5rem;
+    background-size: min(420px, 70%) auto;
+    opacity: 0.05;
+  }
+
   .texture-bg {
     background-color: var(--color-night);
-    background-image: linear-gradient(rgb(11 8 6 / 0.88), rgb(11 8 6 / 0.88)), url("/decorations/dark-gold-texture.webp");
+    background-image: linear-gradient(rgb(12 27 46 / 0.9), rgb(12 27 46 / 0.9)), url("/decorations/dark-gold-texture.webp");
     background-size: auto, 720px auto;
   }
 }
@@ -171,7 +204,7 @@ html:lang(ta) :is(h2, h3) {
   z-index: 100;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 45%, #1d150d 0%, #0b0806 60%);
+  background: radial-gradient(circle at 50% 45%, #1b3a5e 0%, #10243C 62%);
   transition: opacity 0.5s ease, visibility 0.5s ease;
   /* Failsafe: never block the page even if JavaScript fails. */
   animation: preloader-failsafe 0.5s 4s forwards;
@@ -216,4 +249,44 @@ html[data-loaded] .preloader {
   .preloader {
     transition: none;
   }
+}
+
+
+/* Left booking button: a gentle horizontal nudge plus a soft gold pulse, every ~6s. */
+@media (prefers-reduced-motion: no-preference) {
+  .fab-attention {
+    animation: fab-nudge 6s ease-in-out infinite, fab-pulse 6s ease-in-out infinite;
+  }
+}
+@keyframes fab-nudge {
+  /* The whole shake lasts ~600ms of the 6s cycle (0%-10%), then the button rests. */
+  0%, 10%, 100% { transform: translateX(0); }
+  2% { transform: translateX(-3px); }
+  4% { transform: translateX(3px); }
+  6% { transform: translateX(-2px); }
+  8% { transform: translateX(2px); }
+}
+@keyframes fab-pulse {
+  0%, 12%, 100% { box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.8); }
+  5% { box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.8), 0 0 0 6px rgb(184 149 82 / 0.22); }
+}
+
+/*
+ * Ivory sections: remap the dark-theme text utilities to Heritage Ivory equivalents.
+ * Unlayered, so these win over the Tailwind utility classes on the same elements.
+ */
+.section-light :is(h1, h2, h3, h4) {
+  color: var(--color-charcoal);
+}
+.section-light .text-ivory {
+  color: var(--color-charcoal);
+}
+.section-light .text-sand {
+  color: rgb(41 40 32 / 0.72);
+}
+.section-light .text-champagne {
+  color: var(--color-gold-deep);
+}
+.section-light .gold-rule {
+  background: linear-gradient(90deg, transparent, rgb(184 149 82 / 0.8), transparent);
 }

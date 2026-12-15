@@ -1,26 +1,26 @@
 // Source dictionary: every other locale must match this shape exactly (enforced by the Dictionary type).
 const en = {
   meta: {
-    homeTitle: "Acharya Prashant Jha | Ganga Aarti & Hindu Ceremonies in Varanasi",
+    homeTitle: "Ganga Maha Aarti Kashi | Ganga Aarti Booking in Varanasi",
     homeDescription:
-      "Explore Ganga Aarti bookings and traditional Hindu ceremonies in Varanasi with Acharya Prashant Jha. Enquire about Yagya, Navratri Pooja, Ganesh Chaturthi and marriage ceremonies.",
+      "Book Ganga Aarti in Varanasi with Ganga Maha Aarti Kashi — private and wedding Aarti, Kashi Darshan, Rudrabhishek, Navratri and Satyanarayan Puja, guided by Acharya Prashant Jha.",
     aboutTitle: "About Acharya Prashant Jha",
     aboutDescription:
-      "Meet Acharya Prashant Jha of Acharya Prashant Jha, who helps families and devotees arrange Ganga Aarti and traditional Hindu ceremonies in Varanasi.",
-    servicesTitle: "Ceremony Services in Varanasi",
+      "Meet Acharya Prashant Jha, the acharya behind Ganga Maha Aarti Kashi, who helps families arrange Ganga Aarti, Karmakand ceremonies and Kashi Darshan in Varanasi.",
+    servicesTitle: "Karmakand & Astrology Services in Varanasi",
     servicesDescription:
-      "Ganga Aarti booking, Yagya & sacred ceremonies, Navratri Pooja, Ganesh Chaturthi and Hindu marriage ceremonies arranged in Varanasi by Acharya Prashant Jha.",
+      "Two service streams from Ganga Maha Aarti Kashi — Karmakand, including Ganga Aarti booking, Rudrabhishek, Navratri and Kashi Darshan, and Vedic astrology consultations.",
     galleryTitle: "Gallery — Ganga Aarti & Ceremonies in Kashi",
-    galleryDescription: "Photographs of Ganga Aarti and traditional Hindu ceremonies in Varanasi from Acharya Prashant Jha.",
+    galleryDescription: "Photographs of Ganga Aarti, pujas and ceremonies in Varanasi arranged by Ganga Maha Aarti Kashi.",
     contactTitle: "Contact & Book a Ceremony",
     contactDescription:
-      "Enquire about Ganga Aarti booking and Hindu ceremonies in Varanasi. Call +91 85442 12571 or send your enquiry to Acharya Prashant Jha on WhatsApp.",
+      "Enquire about Ganga Aarti booking, wedding Aarti and Kashi Darshan in Varanasi. Call +91 85442 12571 or message Ganga Maha Aarti Kashi on WhatsApp at 77068 22571.",
     ogImageAlt: "Ganga Aarti ceremony in Varanasi",
     notFoundTitle: "Page not found",
   },
   common: {
     skipToContent: "Skip to content",
-    homeLinkLabel: "Acharya Prashant Jha — Home",
+    homeLinkLabel: "Ganga Maha Aarti Kashi — Home",
     enquireNow: "Enquire Now",
     callNow: "Call Now",
     getDirections: "Get Directions",
@@ -211,6 +211,18 @@ const en = {
     title: "This path leads elsewhere",
     text: "The page you are looking for does not exist.",
     cta: "Return Home",
+  },
+  floating: {
+    bookNow: "Book Now",
+    bookingMenuLabel: "Booking options",
+    contactUs: "Contact Us",
+    contactMenuLabel: "Contact options",
+    close: "Close",
+    chatOnWhatsApp: "Chat on WhatsApp",
+    directCall: "Direct Call",
+    weddingPackage: "Wedding Theme Package",
+    seatBooking: "Ganga Aarti Seat Booking",
+    kashiDarshan: "Kashi Darshan",
   },
 };
 

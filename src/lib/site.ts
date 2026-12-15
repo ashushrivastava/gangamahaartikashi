@@ -2,11 +2,20 @@
  * Central configuration — update contact details, links and videos here only.
  */
 export const SITE = {
-  name: "Acharya Prashant Jha",
-  nameHindi: "आचार्य प्रशांत झा",
+  /** Brand identity of the website. */
+  name: "Ganga Maha Aarti Kashi",
+  nameHindi: "गंगा महा आरती काशी",
+  shortName: "Ganga Maha Aarti",
+  /** The person represented on the website — kept distinct from the brand. */
   guide: "Acharya Prashant Jha",
-  // Set NEXT_PUBLIC_SITE_URL to the production domain for canonical URLs, sitemap and Open Graph.
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  guideHindi: "आचार्य प्रशांत झा",
+  /**
+   * Canonical origin for canonical URLs, sitemap, robots and Open Graph.
+   * Set NEXT_PUBLIC_SITE_URL in the host's environment; it is the ONE place to change
+   * after the custom domain is connected. The fallback is the current Netlify deployment,
+   * so a missing variable can never emit localhost URLs in production.
+   */
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://gangamahaaartikashi.netlify.app").replace(/\/$/, ""),
   locality: "Varanasi",
   region: "Uttar Pradesh",
 
@@ -22,7 +31,25 @@ export const SITE = {
   instagram: "https://www.instagram.com/ganga.mahaarti.archak/",
   instagramHandle: "@ganga.mahaarti.archak",
   maps: "https://maps.app.goo.gl/XD2bB1dtyJhV1fQ79",
-  logo: "/media/preloader-diya.webp",
+  /**
+   * Solo portrait of the acharya used in the About section.
+   * CONFIRM WITH THE CLIENT: picked as the best solo photograph in images/gallery/,
+   * but the person in it has not been verified. Swap this one path to change it.
+   */
+  acharyaPortrait: "/images/gallery/photo-06.jpg",
+  /** Transparent brand mark — used in the navbar, footer and structured data. */
+  logo: "/images/brand/logo-mark-256.webp",
+  logoLarge: "/images/brand/logo-mark-512.webp",
+  logoSmall: "/images/brand/logo-mark-128.webp",
+} as const;
+
+/** Royal Kashi Navy palette — keep in step with the tokens in globals.css. */
+export const BRAND_COLORS = {
+  ivory: "#F5F0E6",
+  navy: "#10243C",
+  gold: "#B89552",
+  saffron: "#D97732",
+  charcoal: "#292820",
 } as const;
 
 export const CREDITS = {
@@ -114,3 +141,39 @@ export const ENQUIRY_SERVICES = [...KARMAKAND_SERVICES.map((s) => s.name), "Astr
 export function isEnquiryService(value: unknown): value is (typeof ENQUIRY_SERVICES)[number] {
   return ENQUIRY_SERVICES.some((s) => s === value);
 }
+
+/** Official WhatsApp number in E.164 form, without the "+", for wa.me deep links. */
+export const WHATSAPP_E164 = "917706822571";
+
+/** Builds a wa.me deep link with a pre-filled (never auto-sent) message. */
+export const whatsappLink = (message: string) =>
+  `https://wa.me/${WHATSAPP_E164}?text=${encodeURIComponent(message)}`;
+
+/** The three options in the LEFT floating booking menu. */
+export const BOOKING_OPTIONS = [
+  {
+    key: "wedding",
+    icon: "rings",
+    label: "Wedding Theme Package",
+    message:
+      "Namaste, I am interested in the Wedding Theme Package offered by Ganga Maha Aarti Kashi. I would like to know about the available packages, arrangements, facilities and pricing. Please share the details and guide me further.",
+  },
+  {
+    key: "seat",
+    icon: "diya",
+    label: "Ganga Aarti Seat Booking",
+    message:
+      "Namaste, I am interested in booking seats for Ganga Aarti through Ganga Maha Aarti Kashi. Please share the available seating options, timings, booking process and charges. I would like to know more.",
+  },
+  {
+    key: "darshan",
+    icon: "temple",
+    label: "Kashi Darshan",
+    message:
+      "Namaste, I am interested in Kashi Darshan through Ganga Maha Aarti Kashi. Please share the available darshan arrangements, itinerary, timings, charges and other details. I would like to discuss the arrangements.",
+  },
+] as const;
+
+/** Pre-filled message for the RIGHT floating "Chat on WhatsApp" option. */
+export const GENERAL_WHATSAPP_MESSAGE =
+  "Namaste, I visited your Ganga Maha Aarti Kashi website and would like to know more about your services. Please share the details.";

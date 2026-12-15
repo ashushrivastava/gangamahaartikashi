@@ -52,7 +52,7 @@ export default async function AstrologyPage({ params }: LocaleParams) {
         </div>
       </section>
 
-      <section aria-labelledby="astro-title" className="bg-night py-16 sm:py-20">
+      <section aria-labelledby="astro-title" className="section-light py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading id="astro-title" eyebrow="Consultations" title="Guidance for Every Question" intro="Each reading is prepared carefully from your exact birth details." />
           <ol className="mt-12 grid gap-5 sm:grid-cols-2">

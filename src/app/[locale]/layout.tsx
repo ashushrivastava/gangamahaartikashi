@@ -12,12 +12,13 @@ import {
 } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { FloatingDock } from "@/components/FloatingDock";
 import { Preloader } from "@/components/Preloader";
 import { HTML_LANG, LOCALES, isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { pageMetadata } from "@/lib/seo";
-import { SERVICE_CATEGORIES, SITE } from "@/lib/site";
+import { BRAND_COLORS, SERVICE_CATEGORIES, SITE } from "@/lib/site";
 import "../globals.css";
 
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-cormorant", display: "swap" });
@@ -53,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#0b0806", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: BRAND_COLORS.navy, width: "device-width", initialScale: 1 };
 
 // Skips the preloader on repeat full-page loads within the same browser session.
 const preloaderSkip = `try{if(sessionStorage.getItem('bae-loaded'))document.documentElement.dataset.loaded='1'}catch(e){}`;
@@ -63,26 +64,50 @@ export default async function LocaleLayout({ children, params }: Props) {
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
 
+  // One @graph so the Organization, the website and the person are linked rather than repeated.
+  const base = `${SITE.url}/${locale}`;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `${SITE.url}/#business`,
-    name: SITE.name,
-    description: t.meta.homeDescription,
-    inLanguage: HTML_LANG[locale],
-    url: `${SITE.url}/${locale}`,
-    logo: `${SITE.url}${SITE.logo}`,
-    image: `${SITE.url}/media/hero-poster.webp`,
-    telephone: SITE.phoneE164,
-    address: { "@type": "PostalAddress", addressLocality: SITE.locality, addressRegion: SITE.region, addressCountry: "IN" },
-    areaServed: { "@type": "City", name: SITE.locality },
-    founder: { "@type": "Person", name: SITE.guide },
-    sameAs: [SITE.instagram],
-    hasMap: SITE.maps,
-    makesOffer: SERVICE_CATEGORIES.map((s) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name: s.title, description: s.description, areaServed: SITE.locality },
-    })),
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": `${SITE.url}/#business`,
+        name: SITE.name,
+        alternateName: SITE.nameHindi,
+        description: t.meta.homeDescription,
+        inLanguage: HTML_LANG[locale],
+        url: base,
+        logo: `${SITE.url}${SITE.logoLarge}`,
+        image: `${SITE.url}/media/hero-poster.webp`,
+        telephone: SITE.phoneE164,
+        address: { "@type": "PostalAddress", addressLocality: SITE.locality, addressRegion: SITE.region, addressCountry: "IN" },
+        areaServed: { "@type": "City", name: SITE.locality },
+        founder: { "@id": `${SITE.url}/#acharya` },
+        sameAs: [SITE.instagram],
+        hasMap: SITE.maps,
+        makesOffer: SERVICE_CATEGORIES.map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: s.title, description: s.description, areaServed: SITE.locality },
+        })),
+      },
+      {
+        "@type": "Person",
+        "@id": `${SITE.url}/#acharya`,
+        name: SITE.guide,
+        alternateName: SITE.guideHindi,
+        jobTitle: "Acharya",
+        worksFor: { "@id": `${SITE.url}/#business` },
+        url: `${base}/about`,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE.url}/#website`,
+        name: SITE.name,
+        url: base,
+        inLanguage: HTML_LANG[locale],
+        publisher: { "@id": `${SITE.url}/#business` },
+      },
+    ],
   };
 
   return (
@@ -105,6 +130,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           <Navbar />
           <main id="main">{children}</main>
           <Footer locale={locale} t={t} />
+          <FloatingDock />
         </I18nProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </body>
