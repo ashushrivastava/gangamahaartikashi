@@ -27,7 +27,7 @@ export function ServicesSection({ locale, t, showViewAll = true }: { locale: Loc
               <div className="relative aspect-[16/10] overflow-hidden">
                 {c.slug === "astrology" ? (
                   // Astrology is typography-driven: no photographs or image placeholders.
-                  <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_50%_40%,rgb(184_149_82/0.3),transparent_65%),linear-gradient(180deg,#1D3C61,#10243C)]">
+                  <div className="on-navy absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_50%_40%,rgb(184_149_82/0.3),transparent_65%),linear-gradient(180deg,#1D3C61,#10243C)]">
                     <span lang="hi" className="gold-text font-serif text-6xl font-semibold transition-transform duration-500 group-hover:scale-105 sm:text-7xl">
                       {c.hindi}
                     </span>

@@ -104,8 +104,14 @@
   .section-light {
     @apply bg-ivory text-charcoal;
   }
+  /* background-image, NOT the `background` shorthand: the shorthand resets background-clip to
+     border-box, which un-clips the gradient and paints it as a solid box behind the text. */
   .section-light .gold-text {
-    background: linear-gradient(180deg, #a07c33 0%, #8E7038 100%);
+    background-image: linear-gradient(180deg, #a07c33 0%, #8E7038 100%);
+  }
+  /* Gold label sitting on a navy panel inside an ivory section keeps the light-gold gradient. */
+  .section-light .on-navy .gold-text {
+    background-image: linear-gradient(180deg, #f6e3a8 0%, #d9b45f 55%, #a8812f 100%);
   }
   .section-light .eyebrow {
     @apply text-gold-deep;
