@@ -8,22 +8,28 @@ import { BOOKING_OPTIONS, GENERAL_WHATSAPP_MESSAGE, SITE, whatsappLink } from "@
 
 type Side = "left" | "right";
 
-/** Shared behaviour: outside click and Escape close the menu. */
+/**
+ * Shared behaviour: outside click/tap and Escape close the menu.
+ * Uses "click" (fires after pointerdown+pointerup) rather than "pointerdown", so a touch that
+ * starts as a scroll or drag near the button can never be misread as a dismiss-tap, and the same
+ * tap that opens the menu can never also be read as the "outside" click that closes it.
+ */
 function useDismiss(open: boolean, close: () => void) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
-    const onPointer = (e: PointerEvent) => {
+    const onClick = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) close();
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
     };
-    document.addEventListener("pointerdown", onPointer);
+    // Capture phase, so this still runs even if a menu item's own handler stops propagation.
+    document.addEventListener("click", onClick, true);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("click", onClick, true);
       document.removeEventListener("keydown", onKey);
     };
   }, [open, close]);
@@ -100,7 +106,7 @@ export function FloatingDock() {
       {/* LEFT — booking */}
       <div
         ref={bookingRef}
-        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-[max(0.75rem,env(safe-area-inset-left))] z-50"
+        className="floating-dock fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-[max(0.75rem,env(safe-area-inset-left))] z-50"
       >
         <Panel side="left" open={bookingOpen} labelledBy="booking-fab" menuLabel={t.floating.bookingMenuLabel}>
           {BOOKING_OPTIONS.map((opt) => {
@@ -144,7 +150,7 @@ export function FloatingDock() {
       {/* RIGHT — contact */}
       <div
         ref={contactRef}
-        className="fixed right-[max(0.75rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-50"
+        className="floating-dock fixed right-[max(0.75rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-50"
       >
         <Panel side="right" open={contactOpen} labelledBy="contact-fab" menuLabel={t.floating.contactMenuLabel}>
           <a

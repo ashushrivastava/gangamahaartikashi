@@ -30,9 +30,13 @@ export function Navbar() {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    // Hides the floating booking/contact buttons while the full-screen mobile menu is open —
+    // both sit at the same z-index, so without this they visibly float on top of the menu.
+    document.body.dataset.navOpen = "true";
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      delete document.body.dataset.navOpen;
     };
   }, [open]);
 

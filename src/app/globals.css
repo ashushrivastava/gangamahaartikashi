@@ -290,3 +290,8 @@ html[data-loaded] .preloader {
 .section-light .gold-rule {
   background: linear-gradient(90deg, transparent, rgb(184 149 82 / 0.8), transparent);
 }
+
+/* Hide the floating booking/contact dock while the full-screen mobile nav menu is open. */
+body[data-nav-open="true"] .floating-dock {
+  display: none;
+}
