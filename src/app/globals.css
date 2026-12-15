@@ -144,10 +144,26 @@ html:not(:lang(en)) :is(.eyebrow, [class*="tracking-"]):not(.brand-mark) {
 html:not(:lang(en)) .eyebrow {
   font-size: 0.8rem;
 }
+/*
+ * The gradient-clipped-text technique (.gold-text) is unreliable for complex scripts
+ * (Devanagari, Tamil, Bengali) on some Android browsers: instead of clipping the gradient to
+ * the glyph outlines, they paint it as a solid rectangle, hiding the text completely. Rather
+ * than keep patching that technique, non-English locales skip it entirely and use a plain,
+ * guaranteed-to-render gold colour instead — no gradient, no clipping, nothing that can fail.
+ */
 html:not(:lang(en)) .gold-text {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   padding-block: 0.08em;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  color: var(--color-champagne);
+  -webkit-text-fill-color: var(--color-champagne);
+}
+html:not(:lang(en)) .section-light .gold-text {
+  color: var(--color-gold-deep);
+  -webkit-text-fill-color: var(--color-gold-deep);
 }
 html:not(:lang(en)) .hero-title {
   font-size: clamp(2rem, 7vw, 3.75rem);
